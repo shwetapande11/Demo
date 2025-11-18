@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 public class EmployeeController {
 
-	@GetMapping("gethome")
+	@GetMapping("gethomepage")
 	String homePage() {
 
 		return "home";
