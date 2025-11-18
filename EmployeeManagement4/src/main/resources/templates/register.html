@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration - Employee Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .registration-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        
+        .form-section {
+            padding: 2.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+        }
+        
+        .input-group-text {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px 0 0 12px;
+            color: #6b7280;
+        }
+        
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        
+        .row {
+            margin-bottom: 1.5rem;
+        }
+        
+        .employee-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="registration-container">
+            <div class="header-section">
+                <i class="fas fa-user-plus employee-icon"></i>
+                <h2 class="mb-0">Employee Registration</h2>
+                <p class="mb-0 mt-2 opacity-75">Add new employee to the management system</p>
+            </div>
+            
+            <div class="form-section">
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Employee registered successfully!
+                </div>
+                
+                <form id="employeeForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="employeeId" class="form-label">
+                                <i class="fas fa-id-badge me-2"></i>Employee ID
+                            </label>
+                            <input type="text" class="form-control" id="employeeId" name="employeeId" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="employeeName" class="form-label">
+                                <i class="fas fa-user me-2"></i>Full Name
+                            </label>
+                            <input type="text" class="form-control" id="employeeName" name="employeeName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="address" class="form-label">
+                                <i class="fas fa-map-marker-alt me-2"></i>Address
+                            </label>
+                            <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">
+                                <i class="fas fa-calendar-alt me-2"></i>Age
+                            </label>
+                            <input type="number" class="form-control" id="age" name="age" min="18" max="65" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="mobileNumber" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Mobile Number
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </span>
+                                <input type="tel" class="form-control" id="mobileNumber" name="mobileNumber" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-text">Please enter a 10-digit mobile number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-register">
+                                <i class="fas fa-user-plus me-2"></i>Register Employee
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('employeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const employeeData = {
+                employeeId: formData.get('employeeId'),
+                name: formData.get('employeeName'),
+                address: formData.get('address'),
+                age: formData.get('age'),
+                email: formData.get('email'),
+                mobileNumber: formData.get('mobileNumber')
+            };
+            
+            // Validate form
+            if (validateForm(employeeData)) {
+                // Store employee data (in real app, this would be sent to server)
+                let employees = JSON.parse(localStorage.getItem('employees') || '[]');
+                
+                // Check if employee ID already exists
+                if (employees.some(emp => emp.employeeId === employeeData.employeeId)) {
+                    alert('Employee ID already exists. Please use a different ID.');
+                    return;
+                }
+                
+                employees.push(employeeData);
+                localStorage.setItem('employees', JSON.stringify(employees));
+                
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+                
+                console.log('Employee registered:', employeeData);
+            }
+        });
+        
+        function validateForm(data) {
+            // Validate Employee ID
+            if (!data.employeeId || data.employeeId.trim().length < 3) {
+                alert('Employee ID must be at least 3 characters long.');
+                return false;
+            }
+            
+            // Validate Name
+            if (!data.name || data.name.trim().length < 2) {
+                alert('Please enter a valid name (at least 2 characters).');
+                return false;
+            }
+            
+            // Validate Age
+            if (!data.age || data.age < 18 || data.age > 65) {
+                alert('Age must be between 18 and 65.');
+                return false;
+            }
+            
+            // Validate Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Please enter a valid email address.');
+                return false;
+            }
+            
+            // Validate Mobile Number
+            const mobileRegex = /^[0-9]{10}$/;
+            if (!mobileRegex.test(data.mobileNumber)) {
+                alert('Please enter a valid 10-digit mobile number.');
+                return false;
+            }
+            
+            // Validate Address
+            if (!data.address || data.address.trim().length < 10) {
+                alert('Please enter a complete address (at least 10 characters).');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Real-time validation feedback
+        document.getElementById('mobileNumber').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+        
+        document.getElementById('age').addEventListener('input', function() {
+            if (this.value < 18) {
+                this.setCustomValidity('Minimum age is 18');
+            } else if (this.value > 65) {
+                this.setCustomValidity('Maximum age is 65');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9821a76424aa3b13',t:'MTc1ODM3NDc3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
